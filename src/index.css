@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+  }
+}
+
+/* Keyframes animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Print utility styles specifically tailored for Mikrotik voucher ticket layouts */
+@media print {
+  /* Hide standard structural bars */
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  aside, header, form, button, nav, .flex-wrap, .lg:col-span-1 {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    background: white !important;
+  }
+  
+  /* Focus solely on rendering the vouchers container */
+  #vouchers-print-area {
+    visibility: visible !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    background: white !important;
+    padding: 10px !important;
+  }
+  
+  #vouchers-print-area > div {
+    visibility: visible !important;
+    border: 1px solid #94a3b8 !important;
+    box-shadow: none !important;
+    background-color: #f8fafc !important;
+    color: #0f172a !important;
+    border-radius: 8px !important;
+    page-break-inside: avoid !important;
+  }
+
+  #vouchers-print-area * {
+    visibility: visible !important;
+    color: #0f172a !important;
+  }
+  
+  /* Reset background styles for text visibility */
+  #vouchers-print-area h4 {
+    color: #0f172a !important;
+    font-weight: bold !important;
+  }
+  
+  #vouchers-print-area span {
+    color: #475569 !important;
+  }
+}

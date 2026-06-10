@@ -1,0 +1,6 @@
+{
+  "name": "Nexus Hotspot",
+  "description": "Modern MikroTik Hotspot Manager for managing hotspot users, vouchers, active sessions, and configurations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
